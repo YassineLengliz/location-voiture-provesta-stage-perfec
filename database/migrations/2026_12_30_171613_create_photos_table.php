@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('photos', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('vehicule_id')->constrained('vehicules')->cascadeOnDelete();//wa9teli nfasekh vehicule colonne photos tetfasekh zeda
+            $table->string('chemin');
+
             $table->timestamps();
         });
     }
