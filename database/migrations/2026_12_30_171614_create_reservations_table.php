@@ -13,6 +13,14 @@ return new class extends Migration
     {
         Schema::create('reservations', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users');
+            $table->foreignId('vehicule_id')->constrained('vehicules');
+            $table->date('date_debut');
+            $table->date('date_fin');
+            $table->decimal('prix_total');
+            $table->enum('statut', ['en_attente', 'confirmee', 'annulee', 'terminee'])
+            ->default('en_attente');
+
             $table->timestamps();
         });
     }
