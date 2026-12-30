@@ -13,6 +13,17 @@ return new class extends Migration
     {
         Schema::create('vehicules', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('categorie_id')->constrained('categories');//liaison table categories et vehicule avec fk id_categorie
+            $table->string('marque');
+            $table->string('modele');
+            $table->integer('annee');
+            $table->decimal('prix_jour');
+            $table->boolean('disponible')->default(true);
+            $table->text('description')->nullable();
+
+
+
             $table->timestamps();
         });
     }
